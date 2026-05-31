@@ -1,0 +1,50 @@
+-- RELAÇÃO 1:1
+create table pessoas (
+  id   bigint generated always as identity primary key,
+  nome text not null
+);
+
+create table cpfs (
+  id        bigint generated always as identity primary key,
+  numero    text not null,
+  pessoa_id bigint unique references pessoas(id)
+);
+
+-- RELAÇÃO 1:N
+create table professores (
+  id   bigint generated always as identity primary key,
+  nome text not null
+);
+
+create table alunos (
+  id           bigint generated always as identity primary key,
+  nome         text not null,
+  professor_id bigint references professores(id)
+);
+
+-- RELAÇÃO N:N
+create table materias (
+  id   bigint generated always as identity primary key,
+  nome text not null
+);
+
+create table alunos_materias (
+  aluno_id   bigint references alunos(id),
+  materia_id bigint references materias(id)
+);
+
+-- DADOS 1:1
+insert into pessoas (nome) values ('Carlos'), ('Fernanda');
+insert into cpfs (numero, pessoa_id) values
+  ('111.222.333-44', 1),
+  ('555.666.777-88', 2);
+
+-- DADOS 1:N
+insert into professores (nome) values ('Prof. Roberto'), ('Prof. Juliana');
+insert into alunos (nome, professor_id) values
+  ('João', 1), ('Maria', 1), ('Ana', 2), ('Pedro', 2);
+
+-- DADOS N:N
+insert into materias (nome) values ('Matemática'), ('História'), ('Inglês');
+insert into alunos_materias (aluno_id, materia_id) values
+  (1, 1), (1, 2), (2, 1), (3, 3), (4, 1), (4, 3);
